@@ -1,0 +1,33 @@
+# GitLab CI/CD Pipeline for QuickDigest AI
+# This is a placeholder for future automation
+
+stages:
+  - validate
+  - test
+  - build
+
+validate_manifest:
+  stage: validate
+  script:
+    - node -e "const m = require('./manifest.json'); console.log('Manifest valid:', m.name, m.version)"
+  only:
+    - main
+    - merge_requests
+
+# Future: Add automated testing
+# test_extension:
+#   stage: test
+#   script:
+#     - npm install
+#     - npm test
+
+# Future: Build and package for Chrome Web Store
+# build_package:
+#   stage: build
+#   script:
+#     - npm run zip
+#   artifacts:
+#     paths:
+#       - quickdigest-ai-v*.zip
+#   only:
+#     - tags
