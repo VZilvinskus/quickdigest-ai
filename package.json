@@ -1,0 +1,26 @@
+{
+  "name": "quickdigest-ai",
+  "version": "1.0.0",
+  "description": "AI-powered Chrome extension for instant webpage summarization",
+  "author": "QuickDigest AI",
+  "license": "MIT",
+  "keywords": [
+    "chrome-extension",
+    "ai",
+    "summarization",
+    "productivity",
+    "claude",
+    "anthropic"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/valters/quickdigest-ai.git"
+  },
+  "scripts": {
+    "zip": "zip -r quickdigest-ai-v1.0.0.zip . -x '*.git*' 'node_modules/*' '*.zip' 'package.json' 'package-lock.json'",
+    "test": "echo 'Load extension in Chrome at chrome://extensions/' && echo 'Enable Developer Mode and click Load Unpacked'",
+    "validate": "echo 'Validating manifest...' && node -e \"const m = require('./manifest.json'); console.log('✓ Manifest valid:', m.name, m.version)\""
+  },
+  "devDependencies": {},
+  "private": true
+}
