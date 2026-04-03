@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickDigest AI — Settings</title>
+  <link rel="stylesheet" href="css/options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        QuickDigest AI — Settings
+      </h1>
+      <p class="subtitle">Configure your summarization preferences</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <div class="card-header">
+          <h2>Pro License</h2>
+          <span id="proStatus" class="status-badge">Free Plan</span>
+        </div>
+        <div class="card-body">
+          <p class="help-text">
+            Upgrade to Pro for unlimited summaries, priority processing, and advanced features.
+          </p>
+
+          <div class="form-group">
+            <label for="licenseKey">License Key</label>
+            <div class="input-group">
+              <input
+                type="text"
+                id="licenseKey"
+                placeholder="QUICKDIGEST-XXXX-XXXX-XXXX"
+                class="input"
+              >
+              <button id="validateBtn" class="btn btn-primary">Activate</button>
+            </div>
+            <p class="help-text small">
+              Don't have a license? <a href="https://quickdigest.ai/upgrade" target="_blank">Get Pro</a>
+            </p>
+          </div>
+
+          <div id="licenseSuccess" class="alert alert-success hidden">
+            License activated successfully!
+          </div>
+          <div id="licenseError" class="alert alert-error hidden"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>API Configuration</h2>
+        </div>
+        <div class="card-body">
+          <p class="help-text">
+            Configure your Anthropic API key. You can get one at <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a>
+          </p>
+
+          <div class="form-group">
+            <label for="apiKey">Anthropic API Key</label>
+            <input
+              type="password"
+              id="apiKey"
+              placeholder="sk-ant-..."
+              class="input"
+            >
+            <button id="toggleApiKey" class="btn-link">Show</button>
+          </div>
+
+          <div class="form-group">
+            <label for="model">Model</label>
+            <select id="model" class="select">
+              <option value="claude-3-haiku-20240307">Claude 3 Haiku (Fast & Economical)</option>
+              <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet (Best Quality)</option>
+              <option value="claude-3-opus-20240229">Claude 3 Opus (Most Powerful)</option>
+            </select>
+            <p class="help-text small">
+              Haiku is recommended for cost-effectiveness. Sonnet provides better quality summaries.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="useProxy" class="checkbox">
+              <span>Use proxy server (hide API key from client)</span>
+            </label>
+            <p class="help-text small">
+              For production use, implement a backend proxy to protect your API key.
+            </p>
+          </div>
+
+          <div id="proxySettings" class="sub-settings hidden">
+            <div class="form-group">
+              <label for="proxyEndpoint">Proxy Endpoint URL</label>
+              <input
+                type="text"
+                id="proxyEndpoint"
+                placeholder="https://your-api.com/summarize"
+                class="input"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Usage Statistics</h2>
+        </div>
+        <div class="card-body">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-label">Today's Usage</div>
+              <div class="stat-value" id="todayUsage">0</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Remaining Today</div>
+              <div class="stat-value" id="remainingUsage">10</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Plan Type</div>
+              <div class="stat-value" id="planType">Free</div>
+            </div>
+          </div>
+          <button id="resetUsageBtn" class="btn btn-secondary">Reset Usage Counter</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>About</h2>
+        </div>
+        <div class="card-body">
+          <div class="about-content">
+            <p><strong>QuickDigest AI</strong></p>
+            <p>Version 1.0.0</p>
+            <p class="help-text">
+              Powered by Claude AI from Anthropic. QuickDigest helps you understand web content faster with intelligent summarization.
+            </p>
+            <div class="button-group">
+              <a href="https://quickdigest.ai/help" target="_blank" class="btn btn-secondary">Help Center</a>
+              <a href="https://quickdigest.ai/privacy" target="_blank" class="btn btn-secondary">Privacy Policy</a>
+              <a href="https://quickdigest.ai/terms" target="_blank" class="btn btn-secondary">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn btn-primary btn-large">Save Settings</button>
+        <div id="saveSuccess" class="alert alert-success hidden">Settings saved successfully!</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/options.js"></script>
+</body>
+</html>

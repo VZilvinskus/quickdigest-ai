@@ -1,0 +1,43 @@
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+.cache/
+
+# Distribution
+dist/
+*.zip
+
+# Development
+node_modules/
+.env
+.env.local
+
+# API Keys (if accidentally committed)
+*api-key*
+*apikey*
+
+# Chrome extension temp files
+.crx
+.pem
+
+# Testing
+coverage/
+test-results/
+
+# Build artifacts
+*.crx
+*.pem
+*.zip
